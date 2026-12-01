@@ -146,27 +146,13 @@ function decorateButtons(main) {
  * Decorates the main element.
  * @param {Element} main The main element
  */
+// eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
-}
-
-/**
- * DA quick-edit hook, called after each edit with the changed content (often detached).
- * Besides decorating that content, it sweeps the whole live page for icon tokens that
- * fell back to ":name:" text, and keeps watching the page for more.
- * @param {Element} main The changed content, live or detached
- */
-export async function reloadEditable(main) {
-  decorateMain(main);
-  await loadSections(main);
-  const { decorateIconText, watchIconText } = await import('./quick-edit-icons.js');
-  decorateIconText(main);
-  decorateIconText(document.querySelector('main'));
-  watchIconText(document);
 }
 
 /**
@@ -226,6 +212,11 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+
+  // DA WYSIWYG editing only: settle inline editors DA leaves open (see quick-edit-settle.js)
+  if (new URLSearchParams(window.location.search).has('quick-edit')) {
+    import('./quick-edit-settle.js').then(({ default: watchQuickEdit }) => watchQuickEdit(doc));
+  }
 }
 
 /**
