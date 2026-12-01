@@ -1,0 +1,24 @@
+/*
+ * Vero Adventure brand tokens: a coastal palette.
+ * Primitives first, then the standard EDS tokens that pages and tools read.
+ */
+
+:root {
+  /* palette */
+  --vero-sand: #fbf7ef;
+  --vero-seafoam: #e4f2ef;
+  --vero-driftwood: #5c6b6e;
+  --vero-deep-ocean: #12343b;
+  --vero-sea-blue: #1b7a8c;
+  --vero-sea-blue-dark: #135968;
+
+  /* standard EDS tokens */
+  --background-color: var(--vero-sand);
+  --light-color: var(--vero-seafoam);
+  --dark-color: var(--vero-driftwood);
+  --text-color: var(--vero-deep-ocean);
+  --link-color: var(--vero-sea-blue);
+  --link-hover-color: var(--vero-sea-blue-dark);
+  --focus-color: var(--vero-sea-blue);
+  --body-font-family: roboto, roboto-fallback, sans-serif;
+}
