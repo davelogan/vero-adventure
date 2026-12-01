@@ -37,6 +37,18 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
+/*
+ * DA WYSIWYG (quick-edit) only. Load DA's own quick-edit loader first, so it owns the session:
+ * it re-decorates edits in place and closes each inline editor once the author moves on.
+ * Without it another loader starts quick-edit without partial reloads, and DA keeps every
+ * edited paragraph open as raw text (":icon:" instead of icons) until the page is refreshed.
+ * Published pages never load it.
+ */
+if (new URLSearchParams(window.location.search).has('quick-edit')) {
+  // eslint-disable-next-line import/no-unresolved -- served by DA, not installable locally
+  import('https://da.live/nx/public/plugins/quick-edit/quick-edit-init.js');
+}
+
 /**
  * load fonts.css and set a session storage flag
  */
@@ -212,11 +224,6 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
-
-  // DA WYSIWYG editing only: settle inline editors DA leaves open (see quick-edit-settle.js)
-  if (new URLSearchParams(window.location.search).has('quick-edit')) {
-    import('./quick-edit-settle.js').then(({ default: watchQuickEdit }) => watchQuickEdit(doc));
-  }
 }
 
 /**
